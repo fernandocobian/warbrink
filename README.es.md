@@ -41,4 +41,4 @@ Si el internet del anfitrión no acepta conexiones directas, el anfitrión puede
 
 ## Créditos
 
-Hecho por Cobian con [Godot](https://godotengine.org). Inspirado en el género de OpenFront.io, con código y arte propios; los dos proyectos no están afiliados. Costas de Natural Earth y fondo satelital de NASA Blue Marble, ambos de dominio público. Tipografía: Chakra Petch (SIL Open Font License).
+Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble, ambos de dominio público. Tipografía: Chakra Petch (SIL Open Font License).
