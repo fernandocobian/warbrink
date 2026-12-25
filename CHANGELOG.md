@@ -2,6 +2,40 @@
 
 Everyone in an online match needs the same version. [En español](CHANGELOG.es.md)
 
+## 44
+- Fixed: with several fronts against the same country, your troops now go to the front you click. Click the number of an attack to reinforce exactly that one.
+- If you click land you can't reach on foot, the troops go by boat instead of attacking somewhere else.
+- Eight new maps: Caribbean, East Asia, The Ring, Spiral, Skull Island, Bridges, Volcanoes and The Star.
+- Destroyers shoot down one A-bomb or H-bomb every 30 seconds, to protect the fleet and the nearby coast. They can't stop a MIRV.
+- Shelters: right click a city to add them. Fewer people die when a missile lands.
+- Chat log with Mute and Report. Hosts can remove a player, who can't come back to that room.
+- Bad words are hidden in the chat, in English and Spanish. You can turn it off in Settings. Names are always filtered.
+- Terms and privacy, accepted once before playing online.
+
+## 43
+- Much smoother when zoomed out late in a match: about ten times fewer drawing orders.
+- Railways form one shared network instead of parallel lines, and connect up to 10 stations.
+- Original music in the main menu, with its own volume.
+- Submarines hit much harder: two torpedoes sink most warships.
+
+## 42
+- Matches no longer start paused while the new-player guide is open.
+- The room server now keeps a log of rooms, without their codes.
+
+## 41
+- Click your UAV to send a destroyer, or the selected ships, with it. They patrol where it looks and hunt what it finds.
+- Warships keep their distance instead of piling up.
+- Forts slow invasions much more, and each level counts.
+- Naval battles end sooner: more damage for every warship, submarine and coastal battery.
+- Attack warnings moved to the left, under the table. Ship groups are now inside the bottom bar.
+- Creating a lobby goes straight to the WarBrink server and shows the code to share. Other connections are tucked away.
+
+## 40
+- **Update** button on the home screen: installs new versions by itself.
+- Online play through the game's own room server: friends only type the code.
+- Buildings and ships are about half as large when you zoom in. Choose Small, Normal or Large in Settings, Map.
+- A submarine's surprise first torpedo hits warships twice as hard. One torpedo still sinks any merchant or troop boat.
+
 ## 39
 - The game is now called **WarBrink** (it was Frentes). Your level, points and settings are kept.
 - New main menu and match planner: large map, Rules and Arsenal tabs, new colors and typeface.

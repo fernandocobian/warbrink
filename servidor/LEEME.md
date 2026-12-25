@@ -22,3 +22,12 @@ npm start
 Usa el puerto 8080 (cámbialo con la variable `PORT`). En el juego escribe `ws://tu-ip:8080`. Con un dominio y certificado, `wss://`.
 
 Prueba rápida: abre la dirección en el navegador; debe decir cuántas salas hay abiertas.
+
+## Reportes de jugadores
+
+El juego los manda a `/report`. Se ven de dos formas:
+
+- **Logs de Render:** busca `REPORT`. Render los borra después de unos días.
+- **Discord:** crea un webhook en un canal privado (Editar canal, Integraciones, Webhooks) y pega su dirección en Render, en **Environment**, como `REPORT_WEBHOOK`. No la publiques: quien la tenga puede escribir en ese canal.
+
+El número entre corchetes identifica a un jugador aunque cambie de nombre. Los reportes no están verificados: cualquiera puede escribir uno, así que úsalos como aviso. Hay un tope de 5 por hora por persona y 60 en total.

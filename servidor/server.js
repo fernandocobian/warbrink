@@ -15,7 +15,52 @@ const MAX_QUEUE = 24 * 1024 * 1024;        // invitado demasiado lento: se lo de
 const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const rooms = new Map();
 
+// --- Reportes de jugadores ---
+// Llegan por POST /report, quedan en Logs y, si existe REPORT_WEBHOOK (un webhook de Discord), también van a ese canal.
+// No están verificados: cualquiera puede escribir uno, así que sirven de aviso, no de prueba.
+const MAX_REPORT = 32 * 1024;
+const PER_IP = 5, PER_HOUR = 60;          // por hora: de una misma dirección y en total
+const recent = new Map();
+let total = 0, reports = 0;
+setInterval(() => { recent.clear(); total = 0; }, 3600000);
+const line = (t, n) => String(t ?? '').replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ' ').trim().slice(0, n);
+const REASONS = ['cheating', 'language', 'harassment', 'name', 'other'];
+
+function report(req, res) {
+  const end = (code, text) => { res.writeHead(code, { 'content-type': 'text/plain; charset=utf-8', connection: 'close' }); res.end(text); };
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
+  if ((recent.get(ip) || 0) >= PER_IP || total >= PER_HOUR) { req.resume(); return end(429, 'Too many reports'); }
+  const parts = [];
+  let size = 0;
+  req.on('error', () => {});
+  req.on('data', d => {
+    size += d.length;
+    if (size > MAX_REPORT) { end(413, 'Too long'); req.destroy(); } else parts.push(d);
+  });
+  req.on('end', () => {
+    if (size > MAX_REPORT) return;
+    let m;
+    try { m = JSON.parse(Buffer.concat(parts).toString()); } catch { return end(400, 'Bad report'); }
+    if (!m || typeof m !== 'object' || !REASONS.includes(m.reason) || !m.against?.name || !m.by?.name) return end(400, 'Bad report');
+    recent.set(ip, (recent.get(ip) || 0) + 1);
+    total++;
+    const g = m.match || {}, n = ++reports;
+    const who = p => `${line(p.name, 24)} [${line(p.id, 8)}]`;
+    const out = [`${m.reason.toUpperCase()}: ${who(m.against)}, reported by ${who(m.by)}`,
+      `Match: ${line(g.map, 24)}, ${line(g.mode, 24)}, host ${line(g.host, 24)}, ${g.players | 0} players, version ${m.version | 0}`];
+    if (m.details) out.push(`Details: ${line(m.details, 300)}`);
+    if (Array.isArray(m.chat)) for (const t of m.chat.slice(-30)) out.push(`  ${line(t, 260)}`);
+    for (const t of out) console.log(`[REPORT ${n}] ${t}`);
+    end(200, 'ok');
+    const hook = process.env.REPORT_WEBHOOK;
+    if (hook) fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ content: ('```\n' + out.join('\n').replace(/`/g, "'")).slice(0, 1900) + '\n```', allowed_mentions: { parse: [] } }) })
+      .then(r => { if (!r.ok) console.log(`[REPORT ${n}] The webhook answered ${r.status}`); }, () => console.log(`[REPORT ${n}] The webhook could not be reached`));
+  });
+}
+
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url === '/report') return report(req, res);
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
   res.end(`WarBrink room server. Open rooms: ${rooms.size}\n`);
 });

@@ -14,10 +14,10 @@
 - **Mar:** acorazados, destructores, submarinos y submarinos nucleares que se contrarrestan. Escolta a tus mercantes y transportes.
 - **UAV:** explora el mar, descubre submarinos y vuela delante de tus desembarcos.
 - **Economía:** ciudades, puertos y fábricas, con trenes y mercantes que llevan carga y se pueden capturar.
-- **Misiles:** bombas A, bombas H y MIRV, contra antimisiles que intentan pararlos.
+- **Misiles:** bombas A, bombas H y MIRV, contra antimisiles y destructores que intentan pararlos. Los refugios salvan vidas.
 - **Diplomacia:** alianzas, regalos, pedidos y traiciones. Cinco gobiernos con ventajas y desventajas.
 - **Zonas estratégicas:** refinerías, bases militares y minas de uranio.
-- **Seis mapas:** Mundo, Europa, Sudamérica y tres tipos al azar.
+- **Catorce mapas:** Mundo, Europa, Sudamérica, Caribe, Asia Oriental y nueve generados, como Isla Calavera, Espiral y Volcanes.
 - **Progreso:** niveles y modo clasificatorio, de Bronze a Master, guardado en tu computadora.
 
 | | |
@@ -37,8 +37,14 @@ La interfaz está en inglés. Al empezar aparece una guía de 12 pasos con botó
 
 Uno crea la sala y pasa el código; los demás eligen **Join a match** y lo escriben. Todos necesitan la misma versión.
 
-Si el internet del anfitrión no acepta conexiones directas, el anfitrión puede usar un servidor de salas (carpeta `servidor`) o un túnel gratuito de Cloudflare. Los invitados nunca bajan nada extra.
+Funciona con el servidor de salas del propio juego, así que nadie tiene que bajar nada más. La primera conexión del día puede tardar hasta un minuto.
+
+El chat tapa las malas palabras, y su registro permite silenciar o reportar a un jugador. Lee los [términos y privacidad](TERMINOS.es.md).
+
+## Actualizaciones
+
+Cuando hay una versión nueva, el inicio muestra el botón **Update**: la baja, la instala y vuelve a abrir el juego. Tu progreso se conserva.
 
 ## Créditos
 
-Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble, ambos de dominio público. Tipografía: Chakra Petch (SIL Open Font License).
+Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble. Tipografía: Chakra Petch (SIL Open Font License).

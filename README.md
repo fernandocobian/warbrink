@@ -14,10 +14,10 @@
 - **Navy:** battleships, destroyers, submarines and nuclear submarines that counter each other. Escort your merchants and troop boats.
 - **UAVs:** scout the sea, reveal submarines and fly ahead of your landings.
 - **Economy:** cities, ports and factories, with trains and merchant ships that carry real cargo and can be captured.
-- **Missiles:** A-bombs, H-bombs and MIRVs, against SAM batteries that try to stop them.
+- **Missiles:** A-bombs, H-bombs and MIRVs, against SAM batteries and destroyers that try to stop them. Shelters save lives.
 - **Diplomacy:** alliances, gifts, requests and betrayal. Five governments with pros and cons.
 - **Strategic sites:** refineries, military bases and uranium mines worth fighting for.
-- **Six maps:** World, Europe, South America and three random kinds.
+- **Fourteen maps:** World, Europe, South America, Caribbean, East Asia, and nine generated ones such as Skull Island, Spiral and Volcanoes.
 - **Progress:** levels and a ranked mode, from Bronze to Master, saved on your computer.
 
 | | |
@@ -37,7 +37,13 @@ New here? The game starts with a 12-step guide, in English or Spanish.
 
 One person creates a lobby and shares the code; everyone else chooses **Join a match** and types it. Everyone needs the same version.
 
-If the host's internet does not accept direct connections, the host can use a room server (see `servidor`) or a free Cloudflare tunnel. Guests never need to download anything extra.
+It works through the game's own room server, so nobody needs to download anything else. The first connection of the day can take up to a minute.
+
+The chat hides bad words, and its log lets you mute or report a player. See the [terms and privacy](TERMS.md).
+
+## Updates
+
+When there is a new version, the home screen shows an **Update** button. It downloads it, installs it and opens the game again. Your progress is kept.
 
 ## Main controls
 
@@ -53,4 +59,4 @@ If the host's internet does not accept direct connections, the host can use a ro
 
 ## Credits
 
-Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble. Tipografía: Chakra Petch (SIL Open Font License).
+Made by Cobian with [Godot](https://godotengine.org). Coastlines from Natural Earth and satellite background from NASA Blue Marble. Typeface: Chakra Petch (SIL Open Font License).
