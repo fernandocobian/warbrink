@@ -53,4 +53,4 @@ If the host's internet does not accept direct connections, the host can use a ro
 
 ## Credits
 
-Made by Cobian with [Godot](https://godotengine.org). Inspired by the genre of OpenFront.io, with its own code and art; the two projects are not affiliated. Coastlines from Natural Earth and satellite background from NASA Blue Marble, both public domain. Typeface: Chakra Petch (SIL Open Font License).
+Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble. Tipografía: Chakra Petch (SIL Open Font License).
