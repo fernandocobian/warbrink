@@ -1,4 +1,4 @@
-// Servidor de salas de Frentes. No simula nada: el anfitrión corre la partida y esto sólo reenvía.
+// Servidor de salas de WarBrink. No simula nada: el anfitrión corre la partida y esto sólo reenvía.
 // Texto (JSON) = control. Binario = datos del juego:
 //   anfitrión -> servidor: [u32 destino, 0 = todos][datos]     servidor -> invitado: [datos]
 //   invitado  -> servidor: [datos]                             servidor -> anfitrión: [u32 origen][datos]
@@ -17,7 +17,7 @@ const rooms = new Map();
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-  res.end(`Frentes room server. Open rooms: ${rooms.size}\n`);
+  res.end(`WarBrink room server. Open rooms: ${rooms.size}\n`);
 });
 const wss = new WebSocketServer({ server, maxPayload: MAX_FROM_HOST + 4 });
 
@@ -34,6 +34,16 @@ const clean = (i = {}) => ({
   name: String(i.name || 'Room').slice(0, 24), map: String(i.map || '').slice(0, 24), mode: String(i.mode || '').slice(0, 24),
   players: Math.min(99, Math.max(0, i.players | 0)), max: Math.min(99, Math.max(0, i.max | 0)), public: i.public === true, playing: i.playing === true,
 });
+
+// Registro que se ve en Logs de Render. Nunca escribe el código de la sala: con él se podría entrar.
+const tidy = t => String(t).replace(/[^\p{L}\p{N} ._'-]/gu, '').trim() || '?';
+let count = 0;
+const log = (r, what) => console.log(`[Room ${r.n}] ${what}. Open rooms: ${rooms.size}`);
+const note = (r, before) => {
+  const i = r.info;
+  if (i.playing && !before.playing) { r.started = Date.now(); log(r, `Match started: ${tidy(i.map)}, ${i.players} players`); }
+  if (!i.playing && before.playing) log(r, `Match ended after ${Math.round((Date.now() - r.started) / 60000)} min`);
+};
 
 wss.on('connection', ws => {
   ws.alive = true;
@@ -74,9 +84,10 @@ wss.on('connection', ws => {
       }
       if (m.t === 'create') {
         if (rooms.size >= MAX_ROOMS) return refuse(ws, 'The server is full');
-        const r = { code: newCode(), v: m.v, host: ws, guests: new Map(), next: 2, info: clean(m.info) };
+        const r = { code: newCode(), v: m.v, host: ws, guests: new Map(), next: 2, info: clean(m.info), n: ++count, born: Date.now(), started: 0 };
         rooms.set(r.code, r);
         ws.room = r;
+        log(r, `Opened by ${tidy(r.info.name)}, ${tidy(r.info.map)}, ${r.info.public ? 'public' : 'private'}, game version ${tidy(r.v)}`);
         return say(ws, { t: 'created', code: r.code });
       }
       if (m.t === 'join') {
@@ -88,13 +99,14 @@ wss.on('connection', ws => {
         ws.room = r;
         ws.id = r.next++;
         r.guests.set(ws.id, ws);
+        log(r, `Player joined, ${r.guests.size + 1} of ${MAX_GUESTS + 1}`);
         say(ws, { t: 'joined' });
         return say(r.host, { t: 'in', id: ws.id });
       }
       return ws.terminate();
     }
     if (ws !== room.host) return;
-    if (m.t === 'info') room.info = clean(m.info);
+    if (m.t === 'info') { const before = room.info; room.info = clean(m.info); note(room, before); }
     if (m.t === 'kick') room.guests.get(m.id)?.close();
   });
 
@@ -104,8 +116,12 @@ wss.on('connection', ws => {
     if (!room) return;
     if (ws === room.host) {
       rooms.delete(room.code);
+      log(room, `Closed after ${Math.round((Date.now() - room.born) / 60000)} min`);
       for (const g of room.guests.values()) { say(g, { t: 'closed' }); g.close(); }
-    } else if (room.guests.delete(ws.id)) say(room.host, { t: 'out', id: ws.id });
+    } else if (room.guests.delete(ws.id)) {
+      if (rooms.has(room.code)) log(room, `Player left, ${room.guests.size + 1} of ${MAX_GUESTS + 1}`);
+      say(room.host, { t: 'out', id: ws.id });
+    }
   });
 });
 
@@ -120,4 +136,4 @@ setInterval(() => {
   }
 }, 25000);
 
-server.listen(PORT, () => console.log(`Salas de Frentes en el puerto ${PORT}`));
+server.listen(PORT, () => console.log(`Salas de WarBrink en el puerto ${PORT}`));
