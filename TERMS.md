@@ -34,9 +34,9 @@ The room server forwards the match and the chat between players and doesn't stor
 
 The game asks GitHub if there is a new version. If you choose a direct connection, other players can see your IP address and the game asks a public service for yours. If you choose the tunnel, the match goes through Cloudflare.
 
-## No ads or tracking
+## No ads, and you choose about data
 
-The game has no ads, sells nothing and doesn't track you.
+The game has no ads and sells nothing. The first time, it asks if it can tell the developer that you play: once a day it sends the game version, a random number and whether it is your first time, without your name. You can say no, or change it in Settings. The number of players and the map of each online match may also be sent to the developer's private channel, without names.
 
 ## No guarantees
 

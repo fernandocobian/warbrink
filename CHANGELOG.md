@@ -2,6 +2,25 @@
 
 Everyone in an online match needs the same version. [En español](CHANGELOG.es.md)
 
+## 45
+- Playing zoomed out: your bases and ships are large blue icons, grouped by type with their number. Click one to select those ships or zoom in. Rival bases are smaller dots.
+- Losing a merchant ship no longer sets off the invasion alarm: one soft tone at most every 20 seconds, and a single message that keeps count.
+- New build bar: four buttons (Economy, Defense, Navy and air, Strike) that open their own larger cards, with name, price and how many you have in a gold circle.
+- Ship crews learn from their kills: five levels, from Rookie to Legendary, each with a new skill. They fire faster, see farther, repair at sea and dodge shots. Point at a ship to see its kills and skills.
+- Naval upgrades, up to three per ship, shown as small gold stars: strong hull (+25% health), fast engine (+20% speed) and a special one for each type. Upgrade one ship, every ship of a type or the whole fleet.
+- The destroyer's anti-missile is now an upgrade (1M). It reloads in 45 seconds, and an H-bomb takes two destroyers.
+- SAMs now help against a MIRV: each one stops the warheads that fall inside its range, 4 per level.
+- 254 flags to put next to your name. On real maps, computer nations carry theirs. You can hide them in Settings, Map.
+- Clan tags: 2 to 4 letters before your name, like [WAR]. Each player's level is shown above their country's name.
+- Cleaner sea: your merchant ships have a blue outline instead of a circle, with shorter wakes. Point at the Port button to circle them all, or choose the style in Settings, Map.
+- The game looks for new versions every 5 minutes and tells you with a window in the menu, or a small card during a match.
+- The game asks, once, if it can tell the developer that you play. It never sends your name, and you can say no.
+- Point at a build button to see where your ships or buildings of that type are.
+- Point at any warship, yours or a rival's, to see what it is, its health and what beats it.
+- Both trading countries now protect merchant ships: their warships and coastal batteries cover them, and nearby ships hunt whoever attacks.
+- Computer nations settle free islands and finish off much weaker neighbors.
+- Bunkers are now in the Defense category: pick it and click your cities, or build one in every city at once. They are drawn next to the city.
+
 ## 44
 - Fixed: with several fronts against the same country, your troops now go to the front you click. Click the number of an attack to reinforce exactly that one.
 - If you click land you can't reach on foot, the troops go by boat instead of attacking somewhere else.

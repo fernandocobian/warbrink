@@ -11,14 +11,15 @@
 ## Features
 
 - **Land:** attack with a share of your troops along the whole border. Terrain, forts and overextension matter.
-- **Navy:** battleships, destroyers, submarines and nuclear submarines that counter each other. Escort your merchants and troop boats.
+- **Navy:** battleships, destroyers, submarines and nuclear submarines that counter each other. Escort your merchants and troop boats. Buy upgrades for your ships, and watch their crews learn new skills with every kill.
 - **UAVs:** scout the sea, reveal submarines and fly ahead of your landings.
 - **Economy:** cities, ports and factories, with trains and merchant ships that carry real cargo and can be captured.
-- **Missiles:** A-bombs, H-bombs and MIRVs, against SAM batteries and destroyers that try to stop them. Shelters save lives.
+- **Missiles:** A-bombs, H-bombs and MIRVs, against SAM batteries and destroyers that try to stop them. Bunkers save lives.
 - **Diplomacy:** alliances, gifts, requests and betrayal. Five governments with pros and cons.
 - **Strategic sites:** refineries, military bases and uranium mines worth fighting for.
 - **Fourteen maps:** World, Europe, South America, Caribbean, East Asia, and nine generated ones such as Skull Island, Spiral and Volcanoes.
 - **Progress:** levels and a ranked mode, from Bronze to Master, saved on your computer.
+- **Your identity:** clan tag, 254 flags and your level above the name of your country.
 
 | | |
 |---|---|
@@ -59,4 +60,4 @@ When there is a new version, the home screen shows an **Update** button. It down
 
 ## Credits
 
-Made by Cobian with [Godot](https://godotengine.org). Coastlines from Natural Earth and satellite background from NASA Blue Marble. Typeface: Chakra Petch (SIL Open Font License).
+Made by Cobian with [Godot](https://godotengine.org). Coastlines from Natural Earth and satellite background from NASA Blue Marble. Flags: flag-icons (MIT). Typeface: Chakra Petch (SIL Open Font License).

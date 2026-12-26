@@ -59,8 +59,55 @@ function report(req, res) {
   });
 }
 
+// --- Quién juega ---
+// El juego avisa por POST /hello, como mucho una vez al día y sólo si el jugador aceptó. No trae nombre.
+// Si existe PLAYERS_WEBHOOK, estos avisos y las partidas que empiezan van a ese canal de Discord.
+const REPO = 'fernandocobian/warbrink';
+const greeted = new Map();               // dirección -> avisos en esta hora
+setInterval(() => greeted.clear(), 3600000);
+const outbox = [];
+const tell = text => { if (process.env.PLAYERS_WEBHOOK && outbox.length < 200) outbox.push(text); };
+// Discord limita la cantidad de mensajes: salen de a uno, y si se juntan muchos van en el mismo.
+setInterval(() => {
+  if (!outbox.length) return;
+  const content = outbox.splice(0, 15).join('\n').slice(0, 1900);
+  fetch(process.env.PLAYERS_WEBHOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ content, allowed_mentions: { parse: [] } }) })
+    .then(r => { if (!r.ok) console.log(`The players webhook answered ${r.status}`); }, () => console.log('The players webhook could not be reached'));
+}, 2500);
+
+let downloads = { at: 0, n: 0 };
+async function countDownloads() {
+  if (Date.now() - downloads.at < 600000) return downloads.n;
+  downloads.at = Date.now();
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { 'user-agent': 'WarBrink' }, signal: AbortSignal.timeout(5000) });
+    if (r.ok) downloads.n = (await r.json()).reduce((a, q) => a + q.assets.reduce((b, f) => b + f.download_count, 0), 0);
+  } catch {}
+  return downloads.n;
+}
+
+function hello(req, res) {
+  const end = code => { res.writeHead(code, { connection: 'close' }); res.end(); };
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
+  if ((greeted.get(ip) || 0) >= 10) { req.resume(); return end(429); }
+  let body = '';
+  req.on('error', () => {});
+  req.on('data', d => { body += d; if (body.length > 500) req.destroy(); });
+  req.on('end', async () => {
+    let m;
+    try { m = JSON.parse(body); } catch { return end(400); }
+    if (!m || !/^[0-9a-f]{8}$/.test(m.id) || !Number.isInteger(m.v)) return end(400);
+    greeted.set(ip, (greeted.get(ip) || 0) + 1);
+    end(200);
+    console.log(`[PLAYER ${m.id}] ${m.new === true ? 'New player' : 'Playing today'}, version ${m.v}`);
+    const n = await countDownloads();
+    tell(`${m.new === true ? '🆕 **New player**' : '🎮 Playing today'} \`${m.id}\`, version ${m.v}${n ? `. Total downloads: ${n}` : ''}`);
+  });
+}
+
 const server = http.createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/report') return report(req, res);
+  if (req.method === 'POST' && req.url === '/hello') return hello(req, res);
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
   res.end(`WarBrink room server. Open rooms: ${rooms.size}\n`);
 });
@@ -86,7 +133,7 @@ let count = 0;
 const log = (r, what) => console.log(`[Room ${r.n}] ${what}. Open rooms: ${rooms.size}`);
 const note = (r, before) => {
   const i = r.info;
-  if (i.playing && !before.playing) { r.started = Date.now(); log(r, `Match started: ${tidy(i.map)}, ${i.players} players`); }
+  if (i.playing && !before.playing) { r.started = Date.now(); log(r, `Match started: ${tidy(i.map)}, ${i.players} players`); tell(`⚔️ Online match started: ${tidy(i.map)}, ${i.players} player${i.players === 1 ? '' : 's'}`); }
   if (!i.playing && before.playing) log(r, `Match ended after ${Math.round((Date.now() - r.started) / 60000)} min`);
 };
 

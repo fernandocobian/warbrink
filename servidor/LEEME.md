@@ -31,3 +31,7 @@ El juego los manda a `/report`. Se ven de dos formas:
 - **Discord:** crea un webhook en un canal privado (Editar canal, Integraciones, Webhooks) y pega su dirección en Render, en **Environment**, como `REPORT_WEBHOOK`. No la publiques: quien la tenga puede escribir en ese canal.
 
 El número entre corchetes identifica a un jugador aunque cambie de nombre. Los reportes no están verificados: cualquiera puede escribir uno, así que úsalos como aviso. Hay un tope de 5 por hora por persona y 60 en total.
+
+## Saber cuánta gente juega
+
+Con la variable `PLAYERS_WEBHOOK` (otro webhook de Discord, de otro canal) llegan tres avisos: jugador nuevo, jugador que volvió hoy y partida online que empieza. Los dos primeros sólo si el jugador aceptó, y sin su nombre. Sin la variable quedan en Logs con la palabra `PLAYER`.

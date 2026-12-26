@@ -34,9 +34,9 @@ El servidor de salas reenvía la partida y el chat entre los jugadores y no los 
 
 El juego le pregunta a GitHub si hay versión nueva. Si eliges la conexión directa, los demás jugadores pueden ver tu dirección IP y el juego consulta la tuya a un servicio público. Si eliges el túnel, la partida pasa por Cloudflare.
 
-## Sin anuncios ni rastreo
+## Sin anuncios, y tú decides sobre los datos
 
-El juego no tiene anuncios, no vende nada y no te rastrea.
+El juego no tiene anuncios ni vende nada. La primera vez pregunta si puede avisar al desarrollador que juegas: una vez al día envía la versión, un número al azar y si es tu primera vez, sin tu nombre. Puedes decir que no o cambiarlo en Ajustes. También se puede enviar al canal privado del desarrollador el mapa y la cantidad de jugadores de cada partida online, sin nombres.
 
 ## Sin garantías
 

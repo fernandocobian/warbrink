@@ -2,6 +2,25 @@
 
 Para jugar en línea todos necesitan la misma versión. [In English](CHANGELOG.md)
 
+## 45
+- Jugar con el mapa entero a la vista: tus bases y barcos son iconos azules grandes, agrupados por tipo y con su cantidad. Haz clic en uno para elegir esos barcos o acercarte. Las bases rivales son puntos más pequeños.
+- Perder un mercante ya no hace sonar la alarma de invasión: un tono suave cada 20 segundos como máximo, y un solo mensaje que lleva la cuenta.
+- Barra de construir nueva: cuatro botones (Economy, Defense, Navy and air, Strike) que abren sus propias fichas, más grandes, con nombre, precio y cuántas tienes en un círculo dorado.
+- Las tripulaciones aprenden con cada barco hundido: cinco niveles, de Rookie a Legendary, cada uno con una habilidad nueva. Disparan más rápido, ven más lejos, reparan en alta mar y esquivan disparos. Señala un barco para ver sus hundimientos y habilidades.
+- Mejoras navales, hasta tres por barco, que se ven como estrellitas doradas: casco fuerte (+25% de vida), motor rápido (+20% de velocidad) y una especial para cada tipo. Mejora un barco, todos los de un tipo o la flota entera.
+- El antimisil del destructor ahora es una mejora (1M). Recarga en 45 segundos, y una bomba H necesita dos destructores.
+- Los SAM ahora ayudan contra un MIRV: cada uno para las ojivas que caen dentro de su alcance, 4 por nivel.
+- 254 banderas para poner junto a tu nombre. En los mapas reales, los países de la computadora llevan la suya. Se pueden ocultar en Ajustes, Map.
+- Etiquetas de clan: de 2 a 4 letras antes de tu nombre, como [WAR]. El nivel de cada jugador se ve encima del nombre de su país.
+- Mar más limpio: tus mercantes llevan un borde azul en vez de un círculo, con estelas más cortas. Señala el botón Port para rodearlos a todos, o elige el estilo en Ajustes, Map.
+- El juego busca versiones nuevas cada 5 minutos y te avisa con una ventana en el menú, o con una tarjeta pequeña durante la partida.
+- El juego pregunta, una vez, si puede avisar al desarrollador que juegas. Nunca envía tu nombre, y puedes decir que no.
+- Señala un botón de construir para ver dónde están tus barcos o edificios de ese tipo.
+- Señala cualquier barco de guerra, tuyo o rival, para ver qué es, su vida y qué le gana.
+- Los dos países que comercian protegen a los mercantes: los cubren sus barcos y baterías, y las naves cercanas cazan a quien los ataque.
+- Los países de la computadora ocupan las islas libres y rematan a vecinos mucho más débiles.
+- Los búnkeres ahora están en la categoría Defense: elígelo y haz clic en tus ciudades, o ponlos en todas a la vez. Se ven junto a la ciudad.
+
 ## 44
 - Arreglado: con varios frentes contra el mismo país, tus tropas van al frente donde haces clic. Haz clic en la cifra de un ataque para reforzar justo ese.
 - Si haces clic en tierra a la que no se llega caminando, las tropas van en barco en vez de atacar por otro lado.

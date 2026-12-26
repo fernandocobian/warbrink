@@ -11,14 +11,15 @@
 ## Qué tiene
 
 - **Tierra:** atacas con parte de tus tropas a lo largo de toda la frontera. Cuentan el terreno y los fortines.
-- **Mar:** acorazados, destructores, submarinos y submarinos nucleares que se contrarrestan. Escolta a tus mercantes y transportes.
+- **Mar:** acorazados, destructores, submarinos y submarinos nucleares que se contrarrestan. Escolta a tus mercantes y transportes. Compra mejoras para tus barcos, y mira cómo sus tripulaciones aprenden habilidades con cada hundimiento.
 - **UAV:** explora el mar, descubre submarinos y vuela delante de tus desembarcos.
 - **Economía:** ciudades, puertos y fábricas, con trenes y mercantes que llevan carga y se pueden capturar.
-- **Misiles:** bombas A, bombas H y MIRV, contra antimisiles y destructores que intentan pararlos. Los refugios salvan vidas.
+- **Misiles:** bombas A, bombas H y MIRV, contra antimisiles y destructores que intentan pararlos. Los búnkeres salvan vidas.
 - **Diplomacia:** alianzas, regalos, pedidos y traiciones. Cinco gobiernos con ventajas y desventajas.
 - **Zonas estratégicas:** refinerías, bases militares y minas de uranio.
 - **Catorce mapas:** Mundo, Europa, Sudamérica, Caribe, Asia Oriental y nueve generados, como Isla Calavera, Espiral y Volcanes.
 - **Progreso:** niveles y modo clasificatorio, de Bronze a Master, guardado en tu computadora.
+- **Tu identidad:** clan, 254 banderas y tu nivel sobre el nombre de tu país.
 
 | | |
 |---|---|
@@ -47,4 +48,4 @@ Cuando hay una versión nueva, el inicio muestra el botón **Update**: la baja, 
 
 ## Créditos
 
-Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble. Tipografía: Chakra Petch (SIL Open Font License).
+Hecho por Cobian con [Godot](https://godotengine.org). Costas de Natural Earth y fondo satelital de NASA Blue Marble. Banderas: flag-icons (MIT). Tipografía: Chakra Petch (SIL Open Font License).
