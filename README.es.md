@@ -1,50 +1,78 @@
 ![WarBrink](images/cover.png)
 
-# WarBrink
+# <img src="images/icon.png" width="40" align="top"> WarBrink
 
-**Estrategia territorial en tiempo real para Windows.** Empiezas con un punto en el mapa, empujas tu frontera por los continentes, comercias por mar y tren, y decides en quién confiar. Juega solo contra países de la computadora o en línea con hasta 12 personas.
+**Estrategia territorial en tiempo real para Windows. Gratis.** Empieza con un punto en el mapa, empuja tu frontera por los continentes, comercia por mar y tren, y decide en quién confiar. Juega solo contra países de la computadora u online con hasta 12 personas.
 
-**[Descargar la última versión](../../releases/latest)** · [Novedades](CHANGELOG.es.md) · [In English](README.md)
+### **[⬇ Descargar la última versión](../../releases/latest)**
 
-![Edificios](images/buildings.png)
+[Novedades](CHANGELOG.es.md) · [In English](README.md) · [Términos y privacidad](TERMINOS.es.md)
 
-## Qué tiene
+![Tu país en el mapa](images/your-country.png)
 
-- **Tierra:** atacas con parte de tus tropas a lo largo de toda la frontera. Cuentan el terreno y los fortines.
-- **Mar:** acorazados, destructores, submarinos y submarinos nucleares que se contrarrestan. Escolta a tus mercantes y transportes. Compra mejoras para tus barcos, y mira cómo sus tripulaciones aprenden habilidades con cada hundimiento.
-- **UAV:** explora el mar, descubre submarinos y vuela delante de tus desembarcos.
-- **Economía:** ciudades, puertos y fábricas, con trenes y mercantes que llevan carga y se pueden capturar.
-- **Misiles:** bombas A, bombas H y MIRV, contra antimisiles y destructores que intentan pararlos. Los búnkeres salvan vidas.
-- **Diplomacia:** alianzas, regalos, pedidos y traiciones. Cinco gobiernos con ventajas y desventajas.
-- **Zonas estratégicas:** refinerías, bases militares y minas de uranio.
+## Domina el mar
+
+Acorazados, destructores, submarinos y submarinos nucleares que se contrarrestan. Compra hasta tres mejoras por barco y mira a las tripulaciones pasar de Rookie a Legendary, con una habilidad nueva en cada rango. Escolta a tus mercantes, explora con UAV y desembarca en costas lejanas.
+
+![Batalla naval](images/naval-battle.png)
+
+## Construye y defiende
+
+Ciudades, fábricas, trenes y puertos llenan tu tesoro. Los fuertes frenan invasiones, las baterías cuidan la costa, los SAM derriban misiles y los búnkeres salvan vidas.
+
+![Bases y defensas](images/buildings.png)
+
+## Cuando falla la diplomacia
+
+Bombas A, bombas H y MIRV, lanzadas desde silos o desde submarinos nucleares escondidos en el mar.
+
+![Bomba de hidrógeno](images/hydrogen-bomb.png)
+
+## Y además
+
 - **Catorce mapas:** Mundo, Europa, Sudamérica, Caribe, Asia Oriental y nueve generados, como Isla Calavera, Espiral y Volcanes.
-- **Progreso:** niveles y modo clasificatorio, de Bronze a Master, guardado en tu computadora.
-- **Tu identidad:** clan, 254 banderas y tu nivel sobre el nombre de tu país.
+- **Tu identidad:** 254 banderas, un clan como [WAR] y tu nivel sobre el nombre de tu país.
+- **Diplomacia:** alianzas, regalos, pedidos y traiciones. Cinco gobiernos con ventajas y desventajas.
+- **Zonas estratégicas:** refinerías, bases militares y minas de uranio por las que vale la pena pelear.
+- **Modo clasificatorio:** sube de Bronze a Master. Tu progreso se guarda en tu computadora.
+- **Tus reglas:** elige dificultad, equipos, oro y qué armas existen.
 
 | | |
 |---|---|
-| ![Preparar la partida](images/plan-your-match.png) | ![Mapa del mundo](images/world-map.png) |
-| ![Batalla naval](images/naval-battle.png) | ![Bomba de hidrógeno](images/hydrogen-bomb.png) |
+| ![Menú principal](images/menu.png) | ![Elige tu bandera](images/flags.png) |
+| ![Prepara tu partida](images/plan-your-match.png) | ![Mapa del mundo](images/world-map.png) |
 
 ## Instalar
 
-1. Baja `WarBrink-Windows.zip` desde [Releases](../../releases/latest) y descomprímelo.
-2. Abre `WarBrink.exe`. No hay que instalar nada.
-3. Windows puede avisar porque el archivo no está firmado: **Más información** y luego **Ejecutar de todas formas**.
+1. Descarga `WarBrink-Windows.zip` desde [Releases](../../releases/latest) y descomprímelo.
+2. Abre `WarBrink.exe`. No hay nada que instalar.
+3. Windows puede avisarte porque el archivo no está firmado: **Más información** y luego **Ejecutar de todas formas**.
 
-La interfaz está en inglés. Al empezar aparece una guía de 12 pasos con botón **Español**.
+¿Es tu primera vez? El juego empieza con una guía de 12 pasos, en inglés o español. El resto del juego está en inglés.
 
-## Jugar en línea
+## Jugar online
 
-Uno crea la sala y pasa el código; los demás eligen **Join a match** y lo escriben. Todos necesitan la misma versión.
+Una persona crea una sala y comparte el código; los demás eligen **Join a match** y lo escriben. Todos necesitan la misma versión. La primera conexión del día puede tardar hasta un minuto.
 
-Funciona con el servidor de salas del propio juego, así que nadie tiene que bajar nada más. La primera conexión del día puede tardar hasta un minuto.
-
-El chat tapa las malas palabras, y su registro permite silenciar o reportar a un jugador. Lee los [términos y privacidad](TERMINOS.es.md).
+El chat tapa las malas palabras, y su registro permite silenciar o reportar a un jugador.
 
 ## Actualizaciones
 
-Cuando hay una versión nueva, el inicio muestra el botón **Update**: la baja, la instala y vuelve a abrir el juego. Tu progreso se conserva.
+El juego te avisa cuando hay una versión nueva. Presiona **Update** y la descarga, la instala y se vuelve a abrir. Tu progreso se conserva.
+
+## Controles principales
+
+| Control | Acción |
+|---|---|
+| Clic | Atacar, construir o elegir un barco |
+| Clic derecho | Alianzas, regalos, barcos, construcciones, misiles |
+| Clic en la cifra de tu ataque | Reforzarlo |
+| Arrastrar, WASD, rueda | Mover y acercar el mapa |
+| Mayús + rueda | Tropas que envías en cada ataque |
+| Clic en un barco | Mejorarlo, o mejorar todos los de su tipo |
+| Clic en tu barco de tropas | Mandar un UAV delante |
+| Clic en un mercante | Mandar una nave a escoltarlo |
+| I / L / V | Bases rivales / comercio / quién te ataca |
 
 ## Créditos
 
