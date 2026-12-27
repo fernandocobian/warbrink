@@ -105,7 +105,145 @@ function hello(req, res) {
   });
 }
 
+// --- Tablas de líderes ---
+// Sólo entra quien lo pide en el juego. Los números los manda cada computadora, así que no son una prueba:
+// aquí sólo se frena lo imposible (subir demasiado en poco tiempo). BANNED_IDS=abc,def saca a alguien.
+// Render borra la memoria al dormirse: para que duren hace falta una base gratis de Upstash
+// (variables UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN).
+const DB = process.env.UPSTASH_REDIS_REST_URL, DB_KEY = process.env.UPSTASH_REDIS_REST_TOKEN;
+const TABLE = 'warbrink:table', MAX_PLAYERS = 3000;
+const table = new Map();                 // id -> {name, clan, flag, x, p, r, w, s, t}
+const banned = new Set((process.env.BANNED_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
+const sent = new Map();
+setInterval(() => sent.clear(), 3600000);
+let loaded = !DB, dirty = false, saving = null;
+
+const redis = async cmd => {
+  const r = await fetch(DB, { method: 'POST', headers: { authorization: `Bearer ${DB_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify(cmd), signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error(`the database answered ${r.status}`);
+  return (await r.json()).result;
+};
+// Mientras no se haya podido leer lo guardado no se escribe nada: si no, se perdería todo.
+async function loadTable() {
+  if (loaded) return true;
+  try {
+    const old = await redis(['GET', TABLE]);
+    if (old) for (const [id, e] of JSON.parse(old)) if (!table.has(id)) table.set(id, e);
+    loaded = true;
+    console.log(`Leaderboards ready: ${table.size} players`);
+  } catch (e) { console.log(`The leaderboards could not be read: ${e.message}`); }
+  return loaded;
+}
+async function saveTable() {
+  if (!DB || !loaded || !dirty) return;
+  dirty = false;
+  try { await redis(['SET', TABLE, JSON.stringify([...table])]); }
+  catch (e) { dirty = true; console.log(`The leaderboards could not be saved: ${e.message}`); }
+}
+if (DB) {
+  loadTable();
+  setInterval(async () => { if (await loadTable()) saving = saveTable(); }, 20000);
+  // Render avisa antes de apagar el servidor.
+  process.on('SIGTERM', async () => { try { await saving; await saveTable(); } finally { process.exit(0); } });
+}
+
+// --- Cuentas con código de recuperación ---
+// El juego manda un resumen del código (nunca el código) y su progreso. Aquí se guarda bajo otro resumen, así que
+// quien lea la base no puede entrar a una cuenta. Sin base de datos no hay cuentas: decir "guardado" sería mentira.
+const MAX_SAVE = 8 * 1024;
+const SAVES_IP = 60, NEW_IP = 5, NEW_HOUR = 200;      // por hora
+const asked = new Map(), born = new Map();
+let newborn = 0;
+setInterval(() => { asked.clear(); born.clear(); newborn = 0; }, 3600000);
+const turns = new Map();                 // cuenta -> pedido en curso, para que dos computadoras no se pisen
+
+function account(req, res) {
+  const end = (code, m) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', connection: 'close' }); res.end(m ? JSON.stringify(m) : ''); };
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
+  if (!DB || !DB_KEY) { req.resume(); return end(503); }
+  if ((asked.get(ip) || 0) >= SAVES_IP) { req.resume(); return end(429); }
+  asked.set(ip, (asked.get(ip) || 0) + 1);
+  const parts = [];
+  let size = 0;
+  req.on('error', () => {});
+  req.on('data', d => { size += d.length; if (size > MAX_SAVE) { end(413); req.destroy(); } else parts.push(d); });
+  req.on('end', async () => {
+    if (size > MAX_SAVE) return;
+    let m;
+    try { m = JSON.parse(Buffer.concat(parts).toString()); } catch { return end(400); }
+    if (!m || !/^[0-9a-f]{64}$/.test(m.k)) return end(400);
+    const id = crypto.createHash('sha256').update('save' + m.k).digest('hex').slice(0, 40), key = 'warbrink:save:' + id;
+    const before = turns.get(id) || Promise.resolve();
+    const mine = before.then(async () => {
+      const raw = await redis(['GET', key]), old = raw ? JSON.parse(raw) : null;
+      if (req.url === '/load') return old ? end(200, old) : end(404);
+      if (m.erase === true) { await redis(['DEL', key]); return end(200, { erased: true }); }
+      if (!m.data || typeof m.data !== 'object' || Array.isArray(m.data) || !Number.isInteger(m.rev) || m.rev < 0 || !/^[0-9a-f]{16}$/.test(m.n)) return end(400);
+      if (old && old.rev !== m.rev) return end(409, old);
+      if (!old && m.rev > 0) return end(404);          // se borró desde otra computadora: no se recrea sola
+      if (!old) {
+        if ((born.get(ip) || 0) >= NEW_IP || newborn >= NEW_HOUR) return end(429);
+        born.set(ip, (born.get(ip) || 0) + 1);
+        newborn++;
+      }
+      const rev = m.rev + 1;
+      await redis(['SET', key, JSON.stringify({ rev, n: m.n, t: Date.now(), data: m.data })]);
+      if (!old) console.log('[ACCOUNT] New account');
+      end(200, { rev });
+    }).catch(e => { console.log(`An account could not be read or saved: ${e.message}`); end(502); });
+    turns.set(id, mine);
+    mine.then(() => { if (turns.get(id) === mine) turns.delete(id); });
+  });
+}
+
+const idOf = k => crypto.createHash('sha256').update(k).digest('hex').slice(0, 10);
+const num = (v, top) => Number.isFinite(v) ? Math.floor(Math.min(top, Math.max(0, v))) : 0;
+const RANKS = { points: e => e.r > 0 ? e.p : -1, level: e => e.x, wins: e => e.w || -1, sunk: e => e.s || -1 };
+
+function score(req, res) {
+  const end = code => { res.writeHead(code, { connection: 'close' }); res.end(); };
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim();
+  if ((sent.get(ip) || 0) >= 40) { req.resume(); return end(429); }
+  let body = '';
+  req.on('error', () => {});
+  req.on('data', d => { body += d; if (body.length > 1000) req.destroy(); });
+  req.on('end', async () => {
+    let m;
+    try { m = JSON.parse(body); } catch { return end(400); }
+    if (!m || !/^[0-9a-f]{64}$/.test(m.k)) return end(400);
+    sent.set(ip, (sent.get(ip) || 0) + 1);
+    if (!await loadTable()) return end(503);
+    const id = idOf(m.k), old = table.get(id), now = Date.now();
+    if (banned.has(id)) return end(403);
+    if (m.leave === true) { dirty = table.delete(id) || dirty; return end(200); }
+    if (!old && table.size >= MAX_PLAYERS) return end(507);
+    const h = old ? (now - old.t) / 3600000 : 0;
+    const cap = old ? { x: old.x + 1500 + h * 3000, p: old.p + 60 + h * 200, r: old.r + 1 + h * 6, w: old.w + 1 + h * 4, s: old.s + 300 + h * 600 } : { x: 60000, p: 2200, r: 2000, w: 300, s: 8000 };
+    const name = line(m.name, 18) || 'Player';
+    table.set(id, { name, clan: /^[A-ZÑ0-9]{2,4}$/.test(m.clan) ? m.clan : '', flag: /^[a-z]{2}(-[a-z]{2,3})?$/.test(m.flag) ? m.flag : '',
+      x: num(m.x, cap.x), p: num(m.p, cap.p), r: num(m.r, cap.r), w: num(m.w, cap.w), s: num(m.s, cap.s), t: now });
+    dirty = true;
+    console.log(`[SCORE ${id}] ${name}`);
+    end(200);
+  });
+}
+
+async function top(req, res) {
+  const u = new URL(req.url, 'http://x'), by = u.searchParams.get('by'), rank = RANKS[by], me = u.searchParams.get('k');
+  if (!rank) { res.writeHead(400); return res.end(); }
+  if (!await loadTable()) { res.writeHead(503); return res.end(); }
+  const list = [...table].filter(([id, e]) => !banned.has(id) && rank(e) >= 0).sort((a, b) => rank(b[1]) - rank(a[1]) || a[1].t - b[1].t);
+  // El identificador de los demás no se publica.
+  const show = ([id, e], i) => ({ place: i + 1, name: e.name, clan: e.clan, flag: e.flag, x: e.x, p: e.p, w: e.w, s: e.s, ...(id === me ? { me: true } : {}) });
+  const i = me ? list.findIndex(q => q[0] === me) : -1;
+  res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify({ rows: list.slice(0, 50).map(show), me: i >= 0 ? show(list[i], i) : null, total: list.length }));
+}
+
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url === '/score') return score(req, res);
+  if (req.method === 'POST' && (req.url === '/save' || req.url === '/load')) return account(req, res);
+  if (req.method === 'GET' && req.url.startsWith('/top?')) return top(req, res);
   if (req.method === 'POST' && req.url === '/report') return report(req, res);
   if (req.method === 'POST' && req.url === '/hello') return hello(req, res);
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
