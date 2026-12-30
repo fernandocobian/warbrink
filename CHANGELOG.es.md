@@ -2,6 +2,47 @@
 
 Para jugar en línea todos necesitan la misma versión. [In English](CHANGELOG.md)
 
+## 48
+- Statecraft tiene una economía completa. Tu ejército come, los ataques gastan petróleo, reclutar y hacer armaduras pide hierro, y las armaduras hacen más fuertes a los soldados y salvan vidas.
+- Ventana nueva Economy (E): dinero, suministros, producción y comercio. Construye granjas, minas, armerías, fábricas y universidades, compra y vende a precios mundiales y firma acuerdos comerciales.
+- Tus recursos están siempre en pantalla: cuánta comida, petróleo, hierro y armadura tienes, cuánto cambia por turno y un aviso cuando algo se acaba.
+- Mapa nuevo de recursos: tierra fértil, petróleo y hierro en sus regiones reales.
+- Las cuentas usan usuario y contraseña. El código de recuperación sigue ahí por si la olvidas. Si ya tenías cuenta, agrégalos en Service record, Account.
+- Statecraft muestra cada turno: tus tropas marchan, tus batallas se ven una por una y después el resto del mundo. Skip (o Espacio) salta al resultado, y se puede apagar en Menu.
+- Statecraft: ahora funcionan las teclas Enter, Esc, E y M.
+- Si al anfitrión se le corta la conexión un momento, la partida se detiene y él vuelve solo. Antes terminaba para todos.
+- Tablas de líderes: quien entra empieza casi de cero y su tope sube con el tiempo, así nadie llega arriba con un puntaje inventado.
+- Los aliados se reconocen enseguida: borde verde y etiqueta ALLY en el mapa. El cursor dice qué hará el clic: atacar en rojo, tomar tierra libre en azul, ayudar a un aliado en verde.
+- El menú del aliado dice Give en vez de Send, y traicionar pide un segundo clic.
+- Al conquistar un país, el mensaje separa los soldados que se te unen de los tuyos que vuelven a casa.
+- Robar barcos: un mercante capturado por un acorazado o un destructor cambia de bandera y navega a tu puerto más cercano, donde paga 25% más que su carga. Escóltalo, porque te lo pueden robar de vuelta.
+- Los acorazados y destructores enemigos que vences a veces se rinden y pasan a tu flota, muy dañados. La probabilidad es 25%, y más con una tripulación con experiencia. El enemigo también puede hacértelo.
+- 18 medallas nuevas, 45 en total.
+- Los torpedos y las cargas de profundidad ya no atraviesan la tierra. Los submarinos rodean la costa hasta tener el tiro libre, y un torpedo se pierde si su blanco se esconde detrás de una costa.
+- Las baterías de costa disparan un tiro por cañón a la vez, hasta 3. Si los primeros alcanzan para hundir un barco, los demás apuntan al siguiente.
+- Defender: toca el número rojo de un ataque, o el botón Defend de la lista, para pararlo ahí mismo. Salen solo las tropas necesarias.
+- Cuando un país te ataca, tus tropas pelean en el lado donde haces clic y no se reparten por toda la frontera. Reforzar un ataque también frena las tropas enemigas que vienen por ese lugar, y los desembarcos ya no se gastan en una pelea de otro lado.
+
+## 47
+- Nuevo: Statecraft, un modo por turnos. Gobierna uno de 175 países reales en un mapa de 838 provincias con nombres de ciudades de verdad. Cobra impuestos, recluta, construye fuertes y puertos, investiga, firma pactos y alianzas, declara guerras y conserva lo que conquistas.
+- Statecraft es para un jugador. Se guarda solo cada turno y tiene tres espacios más.
+- En Mac: Mayús + rueda ya cambia cuántas tropas envías, y el aviso de versión nueva busca el archivo de Mac.
+
+## 46
+- WarBrink ya está también en Mac, para Apple Silicon e Intel. Windows y Mac juegan en las mismas partidas.
+- Tres modos de juego más: King of the Hill (domina el centro 5 minutos), Headquarters (toma el cuartel de un rival y su país es tuyo) y Naval War (el primero en llegar a 500 puntos en el mar). Elígelos en Game mode, en las reglas.
+- Modo nuevo: Survival. Solo o con amigos, defiende tu cuartel de 15 oleadas de invasores que llegan por mar, con jefes, oleadas sorpresa y una mejora a elegir después de cada una.
+- Si subes de nivel durante la partida, un aviso te muestra al momento tu nuevo nivel y su insignia.
+- Insignias de rango: galones, barras, estrellas y corona junto a tu nivel, en el mapa, en las salas y en las tablas de líderes. Cada rango clasificatorio tiene su escudo.
+- How it works, dentro de Service record: qué da XP y cómo funcionan los niveles y los puntos de rango, en inglés o español.
+- Cuenta opcional con código de recuperación: conserva tu nivel, puntos, medallas, nombre, clan y bandera al cambiar de computadora. Sin correo ni contraseña.
+- Partidas más cortas, y se sigue ganando con el 90% de la tierra: la mayoría acaba en menos de 35 minutos. La tierra se captura más rápido, los ataques pierden menos tropas y desde el minuto 8 la guerra se acelera, hasta que las naciones acorraladas se rinden. ¿Prefieres el ritmo de antes? Elige Classic en Match speed, en las reglas.
+- Service record nuevo: toda tu carrera, 27 medallas para desbloquear, tus últimas 10 partidas y el mejor barco que has tenido.
+- Tablas de líderes: puntos de rango, nivel, victorias y barcos hundidos. Tú eliges si apareces.
+- Cuando un misil va contra ti o un aliado, el mapa marca de dónde salió, quién lo lanzó y su ruta. Haz clic en la marca para ir allí.
+- Colores de los países más suaves en el mapa. Elige qué tan fuertes son, y el brillo del mapa, en Ajustes, Map.
+- Más fluido en computadoras lentas: el mapa se redibuja solo tantas veces como tu equipo aguante. También hay un modo de rendimiento (Performance mode) en Ajustes, Game.
+
 ## 45
 - Jugar con el mapa entero a la vista: tus bases y barcos son iconos azules grandes, agrupados por tipo y con su cantidad. Haz clic en uno para elegir esos barcos o acercarte. Las bases rivales son puntos más pequeños.
 - Perder un mercante ya no hace sonar la alarma de invasión: un tono suave cada 20 segundos como máximo, y un solo mensaje que lleva la cuenta.

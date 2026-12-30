@@ -4,11 +4,11 @@
 
 ## Tu cuenta
 
-No hay cuenta. El juego crea en tu computadora un número al azar para devolverte tu país si se corta la conexión. Tu nivel, puntos y ajustes se guardan solo en tu computadora.
+El juego crea en tu computadora un número al azar para devolverte tu país si se corta la conexión. Tu progreso y ajustes se guardan en tu computadora. La cuenta en línea es opcional: si la creas, el servidor guarda también tu nivel, puntos, medallas, historial de partidas, nombre, clan, bandera y si apareces en las tablas de líderes. No tiene correo. Entras con usuario y contraseña, y recibes un código de recuperación que debes guardar: si pierdes los dos, nadie puede recuperar la cuenta. El servidor guarda tu usuario, pero nunca tu contraseña ni tu código de forma que se puedan leer. Puedes borrar la cuenta desde el juego cuando quieras.
 
 ## Juega limpio
 
-No modifiques el juego ni uses programas para sacar ventaja online, no ataques los servidores y no te hagas pasar por otra persona.
+No modifiques el juego ni tu progreso guardado, ni uses programas, para sacar ventaja online o en las tablas de líderes, no ataques los servidores y no te hagas pasar por otra persona.
 
 ## Respeta a los demás
 
@@ -36,7 +36,7 @@ El juego le pregunta a GitHub si hay versión nueva. Si eliges la conexión dire
 
 ## Sin anuncios, y tú decides sobre los datos
 
-El juego no tiene anuncios ni vende nada. La primera vez pregunta si puede avisar al desarrollador que juegas: una vez al día envía la versión, un número al azar y si es tu primera vez, sin tu nombre. Puedes decir que no o cambiarlo en Ajustes. También se puede enviar al canal privado del desarrollador el mapa y la cantidad de jugadores de cada partida online, sin nombres.
+El juego no tiene anuncios ni vende nada. La primera vez pregunta si puede avisar al desarrollador que juegas: una vez al día envía la versión, un número al azar y si es tu primera vez, sin tu nombre. Puedes decir que no o cambiarlo en Ajustes. También se puede enviar al canal privado del desarrollador el mapa y la cantidad de jugadores de cada partida online, sin nombres. Las tablas de líderes son opcionales: solo si te anotas, todos pueden ver tu nombre, clan, bandera, nivel, puntos, victorias y barcos hundidos. Puedes salir cuando quieras y tu entrada se borra. El desarrollador puede sacar a quien haga trampa.
 
 ## Sin garantías
 

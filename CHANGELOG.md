@@ -2,6 +2,47 @@
 
 Everyone in an online match needs the same version. [En español](CHANGELOG.es.md)
 
+## 48
+- Statecraft has a full economy. Your army eats food, attacks burn oil, recruits and armor need iron, and armor makes soldiers stronger and saves lives.
+- New Economy window (E): money, supplies, production and trade. Build farms, mines, armories, factories and universities, buy and sell at world prices, and sign trade deals.
+- Your resources are always on screen: how much food, oil, iron and armor you have, what changes each turn, and a warning when something runs out.
+- New Resources map: fertile land, oil fields and iron mines in their real regions.
+- Accounts now use a username and a password. The recovery code is still there in case you forget it. If you already had an account, add yours in Service record, Account.
+- Statecraft shows each turn: your troops march, your battles are played one by one and then the rest of the world. Press Skip (or Space) to jump to the result, or turn it off in the Menu.
+- Statecraft: the Enter, Esc, E and M keys work now.
+- If the host loses the connection for a moment, the match stops and they come back on their own. Before, it ended for everyone.
+- Leaderboards: a new player starts near zero and their limit grows with time, so nobody can reach the top with one made-up score.
+- Allies are clear now: green border and an ALLY tag on the map. The cursor says what a click will do: attack in red, take free land in blue, help an ally in green.
+- The ally menu says Give instead of Send, and betraying needs a second click.
+- When you conquer a country, the message separates the soldiers who joined you from your own troops coming home.
+- Steal ships: a merchant captured by a warship or destroyer changes flag and sails to your nearest port, where it pays 25% more than its cargo. Escort it, because it can be stolen back.
+- Enemy warships and destroyers you defeat sometimes surrender and join your navy, badly damaged. The chance is 25%, and more with an experienced crew. The enemy can do it to you too.
+- 18 new medals, 45 in total.
+- Torpedoes and depth charges no longer go through land. Submarines sail around until they have a clear shot, and a torpedo is lost if its target turns behind a coast.
+- Coastal batteries fire one shot per cannon at the same time, up to 3. If the first shots are enough to sink a ship, the others aim at the next one.
+- Defend: click the red number of an attack, or the Defend button in the list, to stop it right there. Only the troops you need go out.
+- When a country attacks you, your troops fight on the side you click instead of spreading along the whole border. Reinforcing an attack now also stops enemy troops coming through that place, and landings are no longer spent on a fight somewhere else.
+
+## 47
+- New: Statecraft, a turn-based mode. Rule one of 175 real countries on a map of 838 provinces named after real cities. Collect taxes, recruit, build forts and ports, research, sign pacts and alliances, declare war and hold on to what you conquer.
+- Statecraft is single player. It saves itself every turn and has three more slots.
+- On Mac: Shift + wheel now changes how many troops you send, and the update notice looks for the Mac file.
+
+## 46
+- WarBrink is now on Mac too, for Apple Silicon and Intel. Windows and Mac players share the same matches.
+- Three more game modes: King of the Hill (hold the center for 5 minutes), Headquarters (take a rival's and their country is yours) and Naval War (first to 500 points at sea). Pick one under Game mode in the rules.
+- New mode: Survival. Alone or with friends, defend your headquarters from 15 waves of invaders that arrive by sea, with bosses, surprise waves and an improvement to choose after each one.
+- When you level up during a match, a notice shows your new level and insignia right away.
+- Rank insignia: chevrons, bars, stars and a crown next to your level, on the map, in lobbies and on the leaderboards. Each ranked tier has its own shield.
+- How it works, inside Service record: what gives XP, how levels and ranked points work, in English or Spanish.
+- Optional account with a recovery code: keep your level, points, medals, name, clan and flag when you change computers. No email or password.
+- Shorter matches, still won at 90% of the land: most now end in under 35 minutes. Land is captured faster, attacks lose fewer troops, and from minute 8 the war speeds up until cornered nations surrender. Prefer the old pace? Choose Classic under Match speed in the rules.
+- New Service record: your full career, 27 medals to unlock, your last 10 matches and the best ship you ever had.
+- Leaderboards: ranked points, level, wins and ships sunk. You choose whether to join.
+- When a missile targets you or an ally, the map marks where it was launched from, who fired it and its route. Click the mark to go there.
+- Softer country colors on the map. Choose how strong they are, and the map brightness, in Settings, Map.
+- Smoother on slower computers: the map is redrawn only as often as your computer can handle. There is also a Performance mode in Settings, Game.
+
 ## 45
 - Playing zoomed out: your bases and ships are large blue icons, grouped by type with their number. Click one to select those ships or zoom in. Rival bases are smaller dots.
 - Losing a merchant ship no longer sets off the invasion alarm: one soft tone at most every 20 seconds, and a single message that keeps count.

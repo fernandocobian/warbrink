@@ -4,11 +4,11 @@
 
 ## Your account
 
-There is no account. The game makes a random ID on your computer to give you back your country if you disconnect. Your level, points and settings are saved only on your computer.
+The game makes a random ID on your computer to give you back your country if you disconnect. Your progress and settings are saved on your computer. An online account is optional: if you create one, the server also stores your level, points, medals, match history, name, clan, flag and leaderboard choice. It has no email. You sign in with a username and a password, and you get a recovery code that you must keep: if you lose both, nobody can recover the account. The server stores your username, but never your password or your code in a readable form. You can delete the account in the game at any time.
 
 ## Play fair
 
-Don't modify the game or use programs to gain an advantage online, don't attack the servers and don't pretend to be someone else.
+Don't modify the game or your saved progress, or use programs, to gain an advantage online or in the leaderboards, don't attack the servers and don't pretend to be someone else.
 
 ## Respect others
 
@@ -36,7 +36,7 @@ The game asks GitHub if there is a new version. If you choose a direct connectio
 
 ## No ads, and you choose about data
 
-The game has no ads and sells nothing. The first time, it asks if it can tell the developer that you play: once a day it sends the game version, a random number and whether it is your first time, without your name. You can say no, or change it in Settings. The number of players and the map of each online match may also be sent to the developer's private channel, without names.
+The game has no ads and sells nothing. The first time, it asks if it can tell the developer that you play: once a day it sends the game version, a random number and whether it is your first time, without your name. You can say no, or change it in Settings. The number of players and the map of each online match may also be sent to the developer's private channel, without names. The leaderboards are optional: only if you join, everyone can see your name, clan, flag, level, points, wins and ships sunk. You can leave at any time and your entry is deleted. The developer can remove anyone who cheats.
 
 ## No guarantees
 
