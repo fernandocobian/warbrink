@@ -12,6 +12,7 @@ const MAX_GUESTS = 11;
 const MAX_FROM_HOST = 8 * 1024 * 1024;
 const MAX_FROM_GUEST = 16 * 1024;          // un invitado sólo manda órdenes cortas
 const MAX_QUEUE = 24 * 1024 * 1024;        // invitado demasiado lento: se lo desconecta
+const HOLD = +process.env.HOLD_MS || 120000;   // cuánto se guarda una partida si se corta el anfitrión
 const ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const rooms = new Map();
 
@@ -107,12 +108,15 @@ function hello(req, res) {
 
 // --- Tablas de líderes ---
 // Sólo entra quien lo pide en el juego. Los números los manda cada computadora, así que no son una prueba:
-// aquí sólo se frena lo imposible (subir demasiado en poco tiempo). BANNED_IDS=abc,def saca a alguien.
+// aquí sólo se frena lo imposible. Quien se anota empieza casi de cero y su tope sube con las horas desde ese día, así que
+// nadie sale primero con un solo envío, ni mandando muchos. BANNED_IDS=abc,def saca a alguien.
 // Render borra la memoria al dormirse: para que duren hace falta una base gratis de Upstash
 // (variables UPSTASH_REDIS_REST_URL y UPSTASH_REDIS_REST_TOKEN).
 const DB = process.env.UPSTASH_REDIS_REST_URL, DB_KEY = process.env.UPSTASH_REDIS_REST_TOKEN;
 const TABLE = 'warbrink:table', MAX_PLAYERS = 3000;
 const table = new Map();                 // id -> {name, clan, flag, x, p, r, w, s, t}
+const FRESH = { x: 2500, p: 860, r: 3, w: 3, s: 250 };      // lo más que puede traer alguien nuevo
+const RATE = { x: 1200, p: 30, r: 3, w: 2, s: 150 };        // y lo que ese tope sube por hora
 const banned = new Set((process.env.BANNED_IDS || '').split(',').map(x => x.trim()).filter(Boolean));
 const sent = new Map();
 setInterval(() => sent.clear(), 3600000);
@@ -153,9 +157,52 @@ if (DB) {
 const MAX_SAVE = 8 * 1024;
 const SAVES_IP = 60, NEW_IP = 5, NEW_HOUR = 200;      // por hora
 const asked = new Map(), born = new Map();
-let newborn = 0;
-setInterval(() => { asked.clear(); born.clear(); newborn = 0; }, 3600000);
+let newborn = 0, newnames = 0;
+setInterval(() => { asked.clear(); born.clear(); newborn = 0; newnames = 0; }, 3600000);
+const misses = new Map();                // usuario -> contraseñas malas en esta hora
+setInterval(() => misses.clear(), 3600000);
 const turns = new Map();                 // cuenta -> pedido en curso, para que dos computadoras no se pisen
+
+// --- Usuario y contraseña ---
+// Son otra forma de llegar al código. La contraseña no sale del juego: de ella salen dos claves, una que sirve de prueba
+// (`a`) y otra con la que el juego cifra el código (`w`). Aquí sólo se guarda un resumen de la primera y el código ya cifrado.
+const sha = t => crypto.createHash('sha256').update(t).digest('hex');
+const HEX = n => new RegExp(`^[0-9a-f]{${n}}$`);
+const inTurn = (id, work) => {
+  const mine = (turns.get(id) || Promise.resolve()).then(work);
+  const done = mine.catch(() => {}).then(() => { if (turns.get(id) === done) turns.delete(id); });
+  turns.set(id, done);
+  return mine;
+};
+async function door(m, ip, join, end) {
+  if (typeof m.u !== 'string' || !/^[a-z0-9_]{3,16}$/.test(m.u) || !HEX(64).test(m.a)) return end(400);
+  const key = 'warbrink:user:' + m.u, h = sha('door' + m.u + m.a);
+  if (!join) {
+    if ((misses.get(m.u) || 0) >= 20) return end(429);
+    misses.set(m.u, (misses.get(m.u) || 0) + 1);      // se cuenta antes de mirar, por si llegan muchas a la vez
+    const raw = await redis(['GET', key]), old = raw ? JSON.parse(raw) : null;
+    if (!old || !crypto.timingSafeEqual(Buffer.from(old.h), Buffer.from(h))) return end(401);
+    misses.delete(m.u);
+    return end(200, { w: old.w });
+  }
+  if (!HEX(64).test(m.k) || !HEX(32).test(m.w)) return end(400);
+  const id = sha('save' + m.k).slice(0, 40), mine = 'warbrink:userof:' + id;
+  // De a uno, para que dos personas no se queden con el mismo nombre.
+  return inTurn('users', async () => {
+    const raw = await redis(['GET', key]), old = raw ? JSON.parse(raw) : null;
+    if (old && old.id !== id) return end(409);
+    if (!old) {
+      if ((born.get('u' + ip) || 0) >= NEW_IP || newnames >= NEW_HOUR) return end(429);
+      born.set('u' + ip, (born.get('u' + ip) || 0) + 1);
+      newnames++;
+    }
+    const was = await redis(['GET', mine]);
+    await redis(['SET', key, JSON.stringify({ id, h, w: m.w })]);
+    await redis(['SET', mine, m.u]);
+    if (was && was !== m.u) await redis(['DEL', 'warbrink:user:' + was]);
+    end(200, { ok: true });
+  });
+}
 
 function account(req, res) {
   const end = (code, m) => { res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', connection: 'close' }); res.end(m ? JSON.stringify(m) : ''); };
@@ -171,13 +218,21 @@ function account(req, res) {
     if (size > MAX_SAVE) return;
     let m;
     try { m = JSON.parse(Buffer.concat(parts).toString()); } catch { return end(400); }
+    if (m && (req.url === '/join' || req.url === '/enter')) {
+      try { await door(m, ip, req.url === '/join', end); }
+      catch (e) { console.log(`A username could not be read or saved: ${e.message}`); if (!res.headersSent) end(502); }
+      return;
+    }
     if (!m || !/^[0-9a-f]{64}$/.test(m.k)) return end(400);
     const id = crypto.createHash('sha256').update('save' + m.k).digest('hex').slice(0, 40), key = 'warbrink:save:' + id;
     const before = turns.get(id) || Promise.resolve();
     const mine = before.then(async () => {
       const raw = await redis(['GET', key]), old = raw ? JSON.parse(raw) : null;
       if (req.url === '/load') return old ? end(200, old) : end(404);
-      if (m.erase === true) { await redis(['DEL', key]); return end(200, { erased: true }); }
+      if (m.erase === true) {
+        const user = await redis(['GET', 'warbrink:userof:' + id]);
+        if (user) { await redis(['DEL', 'warbrink:user:' + user]); await redis(['DEL', 'warbrink:userof:' + id]); }
+        await redis(['DEL', key]); return end(200, { erased: true }); }
       if (!m.data || typeof m.data !== 'object' || Array.isArray(m.data) || !Number.isInteger(m.rev) || m.rev < 0 || !/^[0-9a-f]{16}$/.test(m.n)) return end(400);
       if (old && old.rev !== m.rev) return end(409, old);
       if (!old && m.rev > 0) return end(404);          // se borró desde otra computadora: no se recrea sola
@@ -217,11 +272,13 @@ function score(req, res) {
     if (banned.has(id)) return end(403);
     if (m.leave === true) { dirty = table.delete(id) || dirty; return end(200); }
     if (!old && table.size >= MAX_PLAYERS) return end(507);
-    const h = old ? (now - old.t) / 3600000 : 0;
-    const cap = old ? { x: old.x + 1500 + h * 3000, p: old.p + 60 + h * 200, r: old.r + 1 + h * 6, w: old.w + 1 + h * 4, s: old.s + 300 + h * 600 } : { x: 60000, p: 2200, r: 2000, w: 300, s: 8000 };
+    // `b`: cuándo se anotó. `o`: con qué tope empezó; quien ya estaba antes de esta regla conserva lo que tenía.
+    const b = old?.b || now, h = (now - b) / 3600000;
+    const o = old?.o || (old ? Object.fromEntries(Object.keys(FRESH).map(q => [q, Math.max(old[q] || 0, FRESH[q])])) : FRESH);
+    const cap = Object.fromEntries(Object.keys(FRESH).map(q => [q, Math.floor(o[q] + h * RATE[q])]));
     const name = line(m.name, 18) || 'Player';
     table.set(id, { name, clan: /^[A-ZÑ0-9]{2,4}$/.test(m.clan) ? m.clan : '', flag: /^[a-z]{2}(-[a-z]{2,3})?$/.test(m.flag) ? m.flag : '',
-      x: num(m.x, cap.x), p: num(m.p, cap.p), r: num(m.r, cap.r), w: num(m.w, cap.w), s: num(m.s, cap.s), t: now });
+      x: num(m.x, cap.x), p: num(m.p, cap.p), r: num(m.r, cap.r), w: num(m.w, cap.w), s: num(m.s, cap.s), t: now, b, o });
     dirty = true;
     console.log(`[SCORE ${id}] ${name}`);
     end(200);
@@ -242,7 +299,7 @@ async function top(req, res) {
 
 const server = http.createServer((req, res) => {
   if (req.method === 'POST' && req.url === '/score') return score(req, res);
-  if (req.method === 'POST' && (req.url === '/save' || req.url === '/load')) return account(req, res);
+  if (req.method === 'POST' && ['/save', '/load', '/join', '/enter'].includes(req.url)) return account(req, res);
   if (req.method === 'GET' && req.url.startsWith('/top?')) return top(req, res);
   if (req.method === 'POST' && req.url === '/report') return report(req, res);
   if (req.method === 'POST' && req.url === '/hello') return hello(req, res);
@@ -298,7 +355,7 @@ wss.on('connection', ws => {
         if (data.length > MAX_FROM_GUEST || --ws.budget < 0) return ws.terminate();
         const head = Buffer.alloc(4);
         head.writeUInt32LE(ws.id);
-        if (room.host.readyState === 1) room.host.send(Buffer.concat([head, data]), { binary: true });
+        if (room.host?.readyState === 1) room.host.send(Buffer.concat([head, data]), { binary: true });
       }
       return;
     }
@@ -314,17 +371,31 @@ wss.on('connection', ws => {
       }
       if (m.t === 'create') {
         if (rooms.size >= MAX_ROOMS) return refuse(ws, 'The server is full');
-        const r = { code: newCode(), v: m.v, host: ws, guests: new Map(), next: 2, info: clean(m.info), n: ++count, born: Date.now(), started: 0 };
+        const r = { code: newCode(), v: m.v, host: ws, guests: new Map(), next: 2, info: clean(m.info), n: ++count, born: Date.now(), started: 0, keep: m.keep === true, key: crypto.randomBytes(16).toString('hex'), wait: null };
         rooms.set(r.code, r);
         ws.room = r;
         log(r, `Opened by ${tidy(r.info.name)}, ${tidy(r.info.map)}, ${r.info.public ? 'public' : 'private'}, game version ${tidy(r.v)}`);
-        return say(ws, { t: 'created', code: r.code });
+        return say(ws, { t: 'created', code: r.code, key: r.key });
+      }
+      // El anfitrión vuelve después de un corte. La clave sólo la tiene su juego.
+      if (m.t === 'resume') {
+        const r = rooms.get(String(m.code || ''));
+        if (!r || typeof m.key !== 'string' || m.key.length !== r.key.length || !crypto.timingSafeEqual(Buffer.from(m.key), Buffer.from(r.key))) return refuse(ws, 'That match is no longer open');
+        clearTimeout(r.wait);
+        const before = r.host;
+        r.host = ws; ws.room = r;
+        before?.terminate();      // la conexión vieja puede seguir colgada
+        log(r, 'The host is back');
+        say(ws, { t: 'resumed', ids: [...r.guests.keys()] });
+        for (const g of r.guests.values()) say(g, { t: 'back' });
+        return;
       }
       if (m.t === 'join') {
         const r = rooms.get(String(m.code || '').toUpperCase());
         if (!r) return refuse(ws, 'No room with that code');
         if (r.v !== m.v) return refuse(ws, 'You have different versions of the game');
         // Con la partida empezada también se deja pasar: el anfitrión sólo acepta a quien vuelve.
+        if (!r.host) return ws.close();      // sin anfitrión por ahora: su juego vuelve a intentar solo
         if (r.guests.size >= MAX_GUESTS) return refuse(ws, 'The room is full');
         ws.room = r;
         ws.id = r.next++;
@@ -336,6 +407,7 @@ wss.on('connection', ws => {
       return ws.terminate();
     }
     if (ws !== room.host) return;
+    if (m.t === 'end') room.keep = false;      // se va a propósito
     if (m.t === 'info') { const before = room.info; room.info = clean(m.info); note(room, before); }
     if (m.t === 'kick') room.guests.get(m.id)?.close();
   });
@@ -345,12 +417,19 @@ wss.on('connection', ws => {
     const room = ws.room;
     if (!room) return;
     if (ws === room.host) {
-      rooms.delete(room.code);
-      log(room, `Closed after ${Math.round((Date.now() - room.born) / 60000)} min`);
-      for (const g of room.guests.values()) { say(g, { t: 'closed' }); g.close(); }
+      const shut = () => {
+        rooms.delete(room.code);
+        log(room, `Closed after ${Math.round((Date.now() - room.born) / 60000)} min`);
+        for (const g of room.guests.values()) { say(g, { t: 'closed' }); g.close(); }
+      };
+      if (!room.keep || !room.info.playing || !room.guests.size) return shut();
+      room.host = null;
+      room.wait = setTimeout(shut, HOLD);
+      log(room, 'The host lost the connection. Waiting for them');
+      for (const g of room.guests.values()) say(g, { t: 'held' });
     } else if (room.guests.delete(ws.id)) {
       if (rooms.has(room.code)) log(room, `Player left, ${room.guests.size + 1} of ${MAX_GUESTS + 1}`);
-      say(room.host, { t: 'out', id: ws.id });
+      if (room.host) say(room.host, { t: 'out', id: ws.id });
     }
   });
 });

@@ -35,3 +35,23 @@ El número entre corchetes identifica a un jugador aunque cambie de nombre. Los 
 ## Saber cuánta gente juega
 
 Con la variable `PLAYERS_WEBHOOK` (otro webhook de Discord, de otro canal) llegan tres avisos: jugador nuevo, jugador que volvió hoy y partida online que empieza. Los dos primeros sólo si el jugador aceptó, y sin su nombre. Sin la variable quedan en Logs con la palabra `PLAYER`.
+
+## Si se corta el anfitrión
+
+En plena partida la sala se guarda 2 minutos (`HOLD_MS` lo cambia, en milisegundos). El juego del anfitrión vuelve solo con una clave que le dio el servidor. Si se va a propósito, la sala se cierra enseguida.
+
+## Tablas de líderes y cuentas
+
+Render gratis borra la memoria cuando el servidor se duerme. Para que las tablas duren:
+
+1. Crea una cuenta en https://console.upstash.com y una base **Redis** gratis.
+2. En la base, copia los dos valores de **REST API**.
+3. En Render, **Environment**: `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`. Son secretos: no los publiques.
+
+Sin eso las tablas funcionan, pero se vacían, y las **cuentas no están disponibles**: el juego lo dice y el progreso sigue sólo en la computadora del jugador.
+
+De cada cuenta se guarda el progreso, el nombre, el clan y la bandera (menos de 8 KB). También el usuario. La contraseña y el código no se guardan de forma que se puedan leer, así que no puedes devolvérselos a quien los pierda. No borres la base: se irían todas las cuentas.
+
+ Para sacar a un tramposo, busca su línea `SCORE` en Logs y agrega su número a la variable `BANNED_IDS` (varios, separados por coma).
+
+Los números los manda la computadora de cada jugador. El servidor frena subidas imposibles, pero no puede comprobar que las partidas existieron.
